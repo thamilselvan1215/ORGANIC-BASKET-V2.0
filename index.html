@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORGANIC BASKET</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+    
+    <div id="landingPage" class="landing-page">
+        <div class="container">
+            <div class="landing-content">
+                <div class="logo-large">
+                    <i class="fas fa-seedling"></i>
+                    <h1>FarmDirect</h1>
+                </div>
+                <p class="landing-subtitle">Connect directly with farmers, access fresh produce, and transform agricultural commerce</p>
+
+                <div class="auth-section">
+                    <div class="auth-tabs">
+                        <button class="auth-tab active" data-tab="login" type="button">Login</button>
+                        <button class="auth-tab" data-tab="register" type="button">Register</button>
+                    </div>
+
+                    
+                    <div id="loginFormContainer" class="auth-form active">
+                        <form id="loginForm">
+                            <div class="form-group">
+                                <label class="form-label">Email</label>
+                                <input type="email" id="loginEmail" class="form-control" required value="ravi.farmer@email.com">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Password</label>
+                                <input type="password" id="loginPassword" class="form-control" required value="password123">
+                            </div>
+                            <button type="submit" class="btn-primary full-width">Login</button>
+                        </form>
+
+                        <div class="demo-accounts">
+                            <p>Demo Accounts:</p>
+                            <div class="demo-buttons">
+                                <button type="button" class="btn-demo" data-role="farmer">Farmer Demo</button>
+                                <button type="button" class="btn-demo" data-role="customer">Customer Demo</button>
+                                <button type="button" class="btn-demo" data-role="retailer">Retailer Demo</button>
+                                <button type="button" class="btn-demo" data-role="storage_owner">Storage Owner Demo</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <div id="registerFormContainer" class="auth-form">
+                        <form id="registerForm">
+                            <div class="form-group">
+                                <label class="form-label">User Type</label>
+                                <select id="registerRole" class="form-control" required>
+                                    <option value="">Select Role</option>
+                                    <option value="customer">Customer</option>
+                                    <option value="farmer">Farmer</option>
+                                    <option value="retailer">Retailer</option>
+                                    <option value="storage_owner">Storage Owner</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" id="registerName" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email</label>
+                                <input type="email" id="registerEmail" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Phone Number</label>
+                                <input type="tel" id="registerPhone" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Address</label>
+                                <textarea id="registerAddress" class="form-control" required rows="3"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Password</label>
+                                <input type="password" id="registerPassword" class="form-control" required minlength="6">
+                            </div>
+                            <button type="submit" class="btn-primary full-width" id="registerSubmitBtn">Create Account</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="language-switcher-landing">
+                    <select id="languageSelect" class="form-control">
+                        <option value="en">English</option>
+                        <option value="ta">தமிழ்</option>
+                        <option value="hi">हिन्दी</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="mainApp" class="main-app hidden">
+        
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <i class="fas fa-seedling"></i>
+                        <span>FarmDirect</span>
+                    </div>
+
+                    <nav class="nav" id="mainNav">
+                        <a href="#" data-page="dashboard" class="nav-link active">
+                            <i class="fas fa-home"></i> Dashboard
+                        </a>
+                        <a href="#" data-page="products" class="nav-link">
+                            <i class="fas fa-shopping-basket"></i> Products
+                        </a>
+                        <a href="#" data-page="map" class="nav-link">
+                            <i class="fas fa-map"></i> Map
+                        </a>
+                        <a href="#" data-page="storage" class="nav-link">
+                            <i class="fas fa-warehouse"></i> Storage
+                        </a>
+                        <a href="#" data-page="orders" class="nav-link">
+                            <i class="fas fa-truck"></i> Orders
+                        </a>
+                    </nav>
+
+                    <div class="header-actions">
+                        <div class="language-switcher">
+                            <select class="form-control">
+                                <option value="en">EN</option>
+                                <option value="ta">தமிழ்</option>
+                                <option value="hi">हिन्दी</option>
+                            </select>
+                        </div>
+
+                        <div class="cart-icon" id="cartIcon">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </div>
+
+                        <div class="user-menu">
+                            <button class="user-menu-btn" id="userMenuBtn" type="button">
+                                <i class="fas fa-user"></i>
+                                <span id="userName">User</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="user-menu-dropdown" id="userMenuDropdown">
+                                <a href="#" id="profileLink"><i class="fas fa-user"></i> Profile</a>
+                                <a href="#" id="settingsLink"><i class="fas fa-cog"></i> Settings</a>
+                                <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        
+        <main class="main-content">
+            
+            <div id="dashboardPage" class="page active">
+                <div class="container">
+                    <div class="dashboard-header">
+                        <h1 id="dashboardWelcome">Welcome to FarmDirect</h1>
+                        <div class="quick-actions" id="quickActions">
+                            
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid" id="dashboardGrid">
+                        
+                    </div>
+                </div>
+            </div>
+
+            
+            <div id="productsPage" class="page">
+                <div class="container">
+                    <div class="page-header">
+                        <h2>Products Marketplace</h2>
+                        <div class="page-actions">
+                            <div class="search-bar">
+                                <input type="text" id="productSearch" placeholder="Search products..." class="form-control">
+                                <button class="search-btn" type="button"><i class="fas fa-search"></i></button>
+                            </div>
+                            <select id="categoryFilter" class="form-control">
+                                <option value="">All Categories</option>
+                                <option value="vegetables">Vegetables</option>
+                                <option value="fruits">Fruits</option>
+                                <option value="grains">Grains</option>
+                                <option value="dairy">Dairy</option>
+                                <option value="spices">Spices</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="products-grid" id="productsGrid">
+                        
+                    </div>
+                </div>
+            </div>
+
+            
+            <div id="mapPage" class="page">
+                <div class="container">
+                    <div class="page-header">
+                        <h2>Interactive Map</h2>
+                        <div class="map-controls">
+                            <button class="btn-secondary" id="locateBtn" type="button">
+                                <i class="fas fa-location-arrow"></i> Find My Location
+                            </button>
+                            <select id="mapFilter" class="form-control">
+                                <option value="all">Show All</option>
+                                <option value="farmers">Farmers Only</option>
+                                <option value="storage">Storage Only</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="map-container">
+                        <div id="interactiveMap" class="interactive-map"></div>
+                    </div>
+
+                    <div class="map-legend">
+                        <div class="legend-item">
+                            <i class="fas fa-map-marker-alt" style="color: #4CAF50;"></i>
+                            <span>Farmers</span>
+                        </div>
+                        <div class="legend-item">
+                            <i class="fas fa-warehouse" style="color: #FF9800;"></i>
+                            <span>Storage Facilities</span>
+                        </div>
+                        <div class="legend-item">
+                            <i class="fas fa-user" style="color: #2196F3;"></i>
+                            <span>Your Location</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+    
+            <div id="storagePage" class="page">
+                <div class="container">
+                    <div class="page-header">
+                        <h2>Storage Marketplace</h2>
+                        <div class="page-actions">
+                            <button class="btn-primary" id="addStorageBtn" type="button">
+                                <i class="fas fa-plus"></i> List Storage Space
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="storage-grid" id="storageGrid">
+                        
+                    </div>
+                </div>
+            </div>
+
+            
+            <div id="ordersPage" class="page">
+                <div class="container">
+                    <div class="page-header">
+                        <h2>Orders Management</h2>
+                        <div class="order-filters">
+                            <select id="orderStatusFilter" class="form-control">
+                                <option value="">All Orders</option>
+                                <option value="pending">Pending</option>
+                                <option value="confirmed">Confirmed</option>
+                                <option value="processing">Processing</option>
+                                <option value="shipped">Shipped</option>
+                                <option value="delivered">Delivered</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="orders-list" id="ordersList">
+                        
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    
+    <div id="addProductModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Product</h3>
+                <span class="close" data-modal="addProductModal">&times;</span>
+            </div>
+            <form id="addProductForm">
+                <div class="form-group">
+                    <label class="form-label">Product Name</label>
+                    <input type="text" id="productName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Category</label>
+                    <select id="productCategory" class="form-control" required>
+                        <option value="">Select Category</option>
+                        <option value="vegetables">Vegetables</option>
+                        <option value="fruits">Fruits</option>
+                        <option value="grains">Grains</option>
+                        <option value="dairy">Dairy</option>
+                        <option value="spices">Spices</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Price per Unit (₹)</label>
+                        <input type="number" id="productPrice" class="form-control" required step="0.01" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Unit</label>
+                        <select id="productUnit" class="form-control" required>
+                            <option value="kg">Kilogram (kg)</option>
+                            <option value="litre">Litre</option>
+                            <option value="piece">Piece</option>
+                            <option value="dozen">Dozen</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Available Quantity</label>
+                    <input type="number" id="productQuantity" class="form-control" required min="1">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea id="productDescription" class="form-control" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Health Benefits</label>
+                    <textarea id="productBenefits" class="form-control" rows="2"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Product Image URL</label>
+                    <input type="url" id="productImage" class="form-control" placeholder="https://example.com/image.jpg">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" data-modal="addProductModal">Cancel</button>
+                    <button type="submit" class="btn-primary">Add Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    
+    <div id="addStorageModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>List Storage Space</h3>
+                <span class="close" data-modal="addStorageModal">&times;</span>
+            </div>
+            <form id="addStorageForm">
+                <div class="form-group">
+                    <label class="form-label">Storage Title</label>
+                    <input type="text" id="storageTitle" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea id="storageDescription" class="form-control" rows="3" required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Area (sq ft)</label>
+                        <input type="number" id="storageArea" class="form-control" required min="1">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Price (₹/month)</label>
+                        <input type="number" id="storagePrice" class="form-control" required min="0">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Features (one per line)</label>
+                    <textarea id="storageFeatures" class="form-control" rows="3" 
+                             placeholder="Climate Control
+24/7 Security
+Loading Dock"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Contact Phone</label>
+                    <input type="tel" id="storageContact" class="form-control" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" data-modal="addStorageModal">Cancel</button>
+                    <button type="submit" class="btn-primary">List Storage</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    
+    <div id="cartModal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3>Shopping Cart</h3>
+                <span class="close" data-modal="cartModal">&times;</span>
+            </div>
+            <div class="cart-content">
+                <div class="cart-items" id="cartItems">
+                    
+                </div>
+                <div class="cart-summary">
+                    <div class="cart-total">
+                        <strong>Total: ₹<span id="cartTotal">0.00</span></strong>
+                    </div>
+                    <div class="payment-methods">
+                        <h4>Payment Methods</h4>
+                        <div class="payment-options" id="paymentOptions">
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="gpay">
+                                <span class="payment-logo">🟢</span>
+                                <span>Google Pay</span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="phonepe">
+                                <span class="payment-logo">🟣</span>
+                                <span>PhonePe</span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="paytm">
+                                <span class="payment-logo">🔵</span>
+                                <span>Paytm</span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="bnpl">
+                                <span class="payment-logo">💳</span>
+                                <span>Buy Now Pay Later</span>
+                            </label>
+                        </div>
+                    </div>
+                    <button class="btn-primary full-width" id="checkoutBtn" type="button">
+                        <i class="fas fa-credit-card"></i> Proceed to Checkout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="notifications" class="notifications"></div>
+
+    
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="spinner"></div>
+        <p>Loading...</p>
+    </div>
+
+    
+    <div class="chatbot" id="chatbot">
+        <div class="chatbot-header" id="chatbotHeader">
+            <i class="fas fa-robot"></i>
+            <span>AI Assistant</span>
+            <button class="chatbot-toggle" id="chatbotToggle" type="button">
+                <i class="fas fa-chevron-down"></i>
+            </button>
+        </div>
+        <div class="chatbot-body" id="chatbotBody">
+            <div class="chat-messages" id="chatMessages">
+                <div class="bot-message">
+                    <span>Hello! How can I help you today?</span>
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="Type your message...">
+                <button id="sendChatBtn" type="button">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+                <button id="voiceChatBtn" class="voice-chat-btn" type="button">
+                    <i class="fas fa-microphone"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
